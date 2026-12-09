@@ -1,5 +1,7 @@
 # Changelog
 
+## [0.5.2](https://github.com/babarot/c-c-statusline/compare/0.5.1...0.5.2) - 2026-12-09
+
 ## [0.5.1](https://github.com/babarot/c-c-statusline/compare/0.5.0...0.5.1) - 2026-11-14
 
 ### Improvements
