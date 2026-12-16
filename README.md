@@ -53,6 +53,19 @@ make install
 
 This compiles the binary and installs it to `~/.claude/c-c-statusline`.
 
+## Verifying a release
+
+Each binary of a release, and its checksums file, comes with a [build provenance attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds) made by the release workflow. Check that a binary you downloaded was built by that workflow from this repository with the [GitHub CLI](https://cli.github.com/manual/gh_attestation_verify):
+
+```bash
+gh attestation verify c-c-statusline-darwin-arm64 \
+  --repo babarot/c-c-statusline \
+  --signer-workflow babarot/c-c-statusline/.github/workflows/release.yml \
+  --source-ref refs/heads/main
+```
+
+A checksum taken from the same release only shows that the download matches that release; the attestation also shows that the binary was built by this repository's release workflow, not uploaded from somewhere else. Releases before the first one with attestations have none.
+
 ## Configure
 
 ### Config file (recommended)
