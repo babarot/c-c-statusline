@@ -82,11 +82,20 @@ jobs:
           sha256sum -- c-c-statusline-* > checksums.txt
           cat checksums.txt
 
+      # tagpr creates the release as a draft, so that every asset is in it
+      # before it is published. --clobber lets a re-run after a failure
+      # partway through upload to the same draft
       - name: Upload to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release upload "${{ needs.tagpr.outputs.tag }}" dist/* --clobber
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release edit "${{ needs.tagpr.outputs.tag }}" --draft=false
 
   publish-nix:
     if: needs.tagpr.outputs.tag != ''
