@@ -53,6 +53,14 @@ jobs:
           else
             echo "::notice::main is at $main, not $GITHUB_SHA; leaving tagpr to the newer run"
           fi
+      # Before anything is tagged: a release cannot be finished with a token
+      # that no longer works
+      - name: Check that NUR_GITHUB_TOKEN can push
+        if: steps.head.outputs.latest == 'true'
+        uses: ./.github/actions/check-publishing-token
+        with:
+          token: ${{ secrets.NUR_GITHUB_TOKEN }}
+          repository: babarot/nur-packages
       - name: Run tagpr
         if: steps.head.outputs.latest == 'true'
         uses: Songmu/tagpr@7ebae2dcc300132baa7cc9dd108c8923b07fc366 # v1.20.3
